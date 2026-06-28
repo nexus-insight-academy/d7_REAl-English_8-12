@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus · Real English Camp · Day 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1927A1;--gold:#FABC1D;--red:#E4003D;--teal:#1BA4B0;--navy:#22235C;
+    --ink:#2a2d52;--paper:#fbfaff;--card:#fff;--soft:#eef1ff;--line:#e6e3f3;
+    --shadow:0 22px 50px -20px rgba(34,35,92,.4);--shadow-sm:0 10px 26px -14px rgba(34,35,92,.32);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Nunito',sans-serif;color:var(--ink);min-height:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background:
+      radial-gradient(820px 520px at 10% -10%, rgba(250,188,29,.16), transparent 60%),
+      radial-gradient(760px 560px at 100% 0%, rgba(27,164,176,.16), transparent 58%),
+      radial-gradient(720px 620px at 85% 115%, rgba(228,0,61,.10), transparent 60%),
+      var(--paper);}
+  .blob{position:fixed;border-radius:50%;filter:blur(10px);opacity:.10;z-index:0;pointer-events:none}
+  .b1{width:200px;height:200px;background:var(--gold);top:14%;left:-50px;animation:fl 11s ease-in-out infinite}
+  .b2{width:150px;height:150px;background:var(--teal);bottom:6%;left:5%;animation:fl 9s ease-in-out infinite reverse}
+  .b3{width:170px;height:170px;background:var(--red);top:20%;right:-40px;animation:fl 13s ease-in-out infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
+  .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:26px 18px 70px}
+  header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+  .logo{font-family:'Fredoka';font-weight:700;font-size:40px;line-height:1;letter-spacing:-1px;white-space:nowrap}
+  .logo .a{color:var(--blue)}.logo .b{color:var(--gold)}.logo .c{color:var(--red)}.logo .d{color:var(--teal)}.logo .e{color:var(--red)}
+  .logo small{display:block;font-family:'Nunito';font-weight:800;font-size:12px;letter-spacing:3px;color:var(--navy);margin-top:1px}
+  .gtitle{text-align:right}
+  .gtitle .t1{font-family:'Fredoka';font-weight:600;font-size:20px;color:var(--navy)}
+  .gtitle .t2{font-size:12.5px;font-weight:800;color:var(--teal)}
+  .ribbon{display:flex;flex-wrap:wrap;gap:6px 10px;font-family:'Fredoka';font-weight:600;font-size:11px;color:var(--red);
+    background:rgba(228,0,61,.07);border:1px dashed rgba(228,0,61,.25);border-radius:14px;padding:8px 14px;margin:14px 0 26px;justify-content:center}
+  .hero{text-align:center;margin:4px 0 26px}
+  .hero h1{font-family:'Fredoka';font-weight:700;font-size:42px;color:var(--navy);line-height:1.02;letter-spacing:-1px}
+  .hero p{font-weight:800;color:#8a89aa;margin-top:8px;font-size:15px}
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .launch{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-sm);
+    padding:26px 24px 24px;cursor:pointer;transition:.18s;text-align:left;border-top:6px solid var(--accent)}
+  .launch:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .launch .glow{position:absolute;width:160px;height:160px;border-radius:50%;background:var(--accent);opacity:.10;filter:blur(6px);top:-50px;right:-40px}
+  .launch .ico{font-size:50px;line-height:1}
+  .launch h2{font-family:'Fredoka';font-weight:600;font-size:26px;color:var(--navy);margin:12px 0 4px}
+  .launch .lead{font-weight:800;color:var(--accent);font-size:13.5px;margin-bottom:12px}
+  .launch ul{list-style:none;display:grid;gap:7px;margin-bottom:18px}
+  .launch li{font-weight:700;font-size:13.5px;color:#6f6e90;display:flex;gap:8px;align-items:flex-start}
+  .launch li b{color:var(--navy)}
+  .launch .cta{display:inline-flex;align-items:center;gap:8px;font-family:'Fredoka';font-weight:600;font-size:16px;color:#fff;background:var(--accent);padding:11px 22px;border-radius:999px;transition:.16s}
+  .launch:hover .cta{gap:12px}
+  .cards-card{--accent:var(--teal)}
+  .game-card{--accent:var(--red)}
+  .tip{margin-top:22px;text-align:center;font-weight:700;font-size:13px;color:#9a99b8;line-height:1.7}
+  footer{text-align:center;margin-top:34px;font-size:12.5px;color:#a6a5c2;font-weight:700}
+
+  #shell{position:fixed;inset:0;z-index:50;background:var(--paper);display:flex;flex-direction:column}
+  .topbar{flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 6px 18px -14px rgba(34,35,92,.4);z-index:2}
+  .backbtn{font-family:'Fredoka';font-weight:600;font-size:15px;border:2px solid var(--line);background:#fff;color:var(--navy);padding:9px 18px;border-radius:999px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:7px}
+  .backbtn:hover{border-color:var(--blue);transform:translateX(-2px)}
+  .topbar .logo{font-size:26px}.topbar .logo small{display:none}
+  .topbar .appname{margin-left:auto;font-family:'Fredoka';font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+  .appframe{flex:1 1 auto;width:100%;border:none;display:block;background:transparent}
+  .hide{display:none!important}
+  @media(max-width:680px){
+    .menu{grid-template-columns:1fr}
+    .hero h1{font-size:32px}.logo{font-size:32px}.gtitle{text-align:left}
+    header{justify-content:center;text-align:center}
+    .topbar .appname{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<div id="home" class="wrap">
+  <header>
+    <div class="logo"><span class="a">N</span><span class="b">e</span><span class="c">x</span><span class="d">u</span><span class="e">s</span><small>insight academy</small></div>
+    <div class="gtitle"><div class="t1">Real English Camp</div><div class="t2">Day 7 · Coco 🎸🌺 · ages 8–12</div></div>
+  </header>
+
+  <div class="ribbon">
+    <span>&lt;GROW&gt;</span><span>&lt;LEARN&gt;</span><span>&lt;SUCCEED&gt;</span><span>&lt;DISCOVER&gt;</span>
+    <span>&lt;DREAM&gt;</span><span>&lt;CREATE&gt;</span><span>&lt;INSPIRE&gt;</span><span>&lt;THRIVE&gt;</span>
+  </div>
+
+  <div class="hero">
+    <h1>Choose an activity</h1>
+    <p>Learn the words first — then play in teams 🎯</p>
+  </div>
+
+  <div class="menu">
+    <div class="launch cards-card" data-app="cards">
+      <div class="glow"></div>
+      <div class="ico">📚</div>
+      <h2>Flashcards &amp; Trainer</h2>
+      <div class="lead">learn the words · solo</div>
+      <ul>
+        <li>🃏 <span><b>Flashcards</b> with flip and audio</span></li>
+        <li>🔗 <span><b>Match</b>, ✅ quiz, ⌨️ spelling</span></li>
+        <li>🧩 <span>Possessive adjectives grammar game</span></li>
+      </ul>
+      <span class="cta">Open →</span>
+    </div>
+
+    <div class="launch game-card" data-app="game">
+      <div class="glow"></div>
+      <div class="ico">🎸</div>
+      <h2>Team Game</h2>
+      <div class="lead">play together · 2–4 teams</div>
+      <ul>
+        <li>🔥 <span><b>Music Arena</b> — battle for points</span></li>
+        <li>🎲 <span>5 challenges: act, repeat, explain…</span></li>
+        <li>🏆 <span>Scoreboard, timers and a winner screen</span></li>
+      </ul>
+      <span class="cta">Play →</span>
+    </div>
+  </div>
+
+  <div class="tip">💡 Tip: run the lesson in two stages — flashcards to learn, then the team game to practise.</div>
+  <footer>Nexus Insight Academy · Real English Camp · 🔊 tap to hear the pronunciation</footer>
+</div>
+
+<div id="shell" class="hide">
+  <div class="topbar">
+    <button class="backbtn" id="back">← Menu</button>
+    <div class="logo"><span class="a">N</span><span class="b">e</span><span class="c">x</span><span class="d">u</span><span class="e">s</span></div>
+    <div class="appname" id="appname"></div>
+  </div>
+  <iframe id="frameCards" class="appframe hide" title="Flashcards & Trainer" srcdoc="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
+<title>Nexus · Real English Camp · Day 7 · Coco</title>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin>
+<link href=&quot;https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+<style>
+  :root{
+    --blue:#1927A1;--gold:#FABC1D;--red:#E4003D;--teal:#1BA4B0;--navy:#22235C;
+    --ink:#2a2d52;--paper:#fbfaff;--card:#fff;--soft:#eef1ff;--line:#e6e3f3;
+    --shadow:0 18px 40px -18px rgba(34,35,92,.35);--shadow-sm:0 8px 22px -12px rgba(34,35,92,.30);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Nunito',sans-serif;color:var(--ink);min-height:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background:
+      radial-gradient(820px 520px at 12% -8%, rgba(250,188,29,.16), transparent 60%),
+      radial-gradient(720px 540px at 100% 0%, rgba(27,164,176,.16), transparent 58%),
+      radial-gradient(700px 600px at 80% 110%, rgba(228,0,61,.10), transparent 60%),
+      var(--paper);}
+  .blob{position:fixed;border-radius:50%;filter:blur(8px);opacity:.10;z-index:0;pointer-events:none}
+  .b1{width:180px;height:180px;background:var(--gold);top:18%;left:-40px;animation:float 11s ease-in-out infinite}
+  .b2{width:140px;height:140px;background:var(--teal);bottom:8%;left:6%;animation:float 9s ease-in-out infinite reverse}
+  .b3{width:160px;height:160px;background:var(--red);top:24%;right:-30px;animation:float 13s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+
+  .wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:26px 18px 80px}
+  header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:18px}
+  .logo{font-family:'Fredoka';font-weight:700;font-size:40px;line-height:1;letter-spacing:-1px;white-space:nowrap}
+  .logo .l1{color:var(--blue)}.logo .l2{color:var(--gold)}.logo .l3{color:var(--red)}.logo .l4{color:var(--teal)}.logo .l5{color:var(--red)}
+  .logo small{display:block;font-family:'Nunito';font-weight:800;font-size:12.5px;letter-spacing:3px;color:var(--navy);text-transform:lowercase;margin-top:1px}
+  .titlebox{text-align:right}
+  .titlebox .t1{font-family:'Fredoka';font-weight:600;font-size:19px;color:var(--navy)}
+  .titlebox .t2{font-size:12.5px;font-weight:700;color:var(--teal);letter-spacing:.5px}
+  .ribbon{display:flex;flex-wrap:wrap;gap:6px 10px;font-family:'Fredoka';font-weight:600;font-size:11px;color:var(--red);
+    background:rgba(228,0,61,.07);border:1px dashed rgba(228,0,61,.25);border-radius:14px;padding:8px 14px;margin-bottom:22px;justify-content:center}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-sm);padding:16px;margin-bottom:18px}
+  .panel h2{font-family:'Fredoka';font-weight:600;font-size:13px;color:var(--navy);letter-spacing:.5px;margin-bottom:10px;text-transform:uppercase;opacity:.7}
+  .chiprow{display:flex;flex-wrap:wrap;gap:9px;transition:.2s}
+  .chiprow.disabled{opacity:.4;pointer-events:none;filter:grayscale(.4)}
+  .chip{font-weight:800;font-size:14px;border:2px solid var(--line);background:#fff;color:var(--navy);padding:9px 16px;border-radius:999px;cursor:pointer;transition:.18s;display:flex;align-items:center;gap:7px}
+  .chip:hover{transform:translateY(-2px);border-color:var(--blue)}
+  .chip .dot{width:9px;height:9px;border-radius:50%}
+  .chip.on{color:#fff;border-color:transparent;box-shadow:var(--shadow-sm)}
+  .chip.on.d1{background:var(--gold)}.chip.on.d2{background:var(--teal)}.chip.on.d3{background:var(--red)}.chip.on.d4{background:var(--navy)}
+  .decknote{font-size:12px;font-weight:700;color:#9a99b8;margin-top:9px;display:none}
+  .decknote.show{display:block}
+
+  .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .mode{font-family:'Fredoka';font-weight:600;font-size:15px;border:2px solid var(--line);background:#fff;color:var(--navy);
+    padding:14px 8px;border-radius:18px;cursor:pointer;transition:.18s;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+  .mode .ico{font-size:22px}
+  .mode small{font-weight:700;font-size:10.5px;color:#9a99b8;font-family:'Nunito'}
+  .mode:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:var(--shadow-sm)}
+  .mode.on{background:var(--blue);color:#fff;border-color:transparent}
+  .mode.on small{color:rgba(255,255,255,.8)}
+
+  .toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .toggle{display:flex;align-items:center;gap:9px;font-weight:800;font-size:13px;color:var(--navy);cursor:pointer;user-select:none}
+  .switch{width:42px;height:24px;border-radius:999px;background:#d8d6ec;position:relative;transition:.2s}
+  .switch::after{content:&quot;&quot;;position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .toggle.on .switch{background:var(--teal)}.toggle.on .switch::after{left:21px}
+  .counter{font-weight:800;font-size:13px;color:#8b8aac}
+
+  .stage{min-height:340px}
+  .fc-scene{perspective:1600px;max-width:580px;margin:0 auto}
+  .fc{position:relative;width:100%;aspect-ratio:8/5;cursor:pointer;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+  .fc.flip{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+  .face .emoji{font-size:60px;line-height:1;margin-bottom:8px;filter:drop-shadow(0 6px 10px rgba(34,35,92,.18))}
+  .face .word{font-family:'Fredoka';font-weight:600;font-size:36px;color:var(--navy);line-height:1.1}
+  .face .ipa{font-family:'Nunito';font-weight:700;color:var(--teal);font-size:17px;margin-top:6px}
+  .face .mean{font-family:'Fredoka';font-weight:500;font-size:25px;color:var(--blue);line-height:1.2}
+  .face .hint{position:absolute;bottom:16px;font-size:12px;font-weight:800;color:#b9b8d0;letter-spacing:.5px}
+  .face.back{transform:rotateY(180deg);background:linear-gradient(160deg,#fff,#f4f6ff)}
+  .topbar{position:absolute;top:14px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px}
+  .tag{font-family:'Fredoka';font-weight:600;font-size:11px;letter-spacing:1px;color:#fff;padding:4px 11px;border-radius:999px}
+  .speak{background:var(--gold);border:none;width:46px;height:46px;border-radius:50%;cursor:pointer;color:#fff;font-size:20px;box-shadow:var(--shadow-sm);transition:.16s;display:grid;place-items:center}
+  .speak:hover{transform:scale(1.08)}.speak:active{transform:scale(.94)}
+  .speak.pulse{animation:pulse .6s ease}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(250,188,29,.6)}100%{box-shadow:0 0 0 16px rgba(250,188,29,0)}}
+  .fc-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+  .navbtn{font-family:'Fredoka';font-weight:600;font-size:15px;border:2px solid var(--line);background:#fff;color:var(--navy);padding:11px 22px;border-radius:999px;cursor:pointer;transition:.16s;display:flex;align-items:center;gap:7px}
+  .navbtn:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .navbtn.primary{background:var(--teal);color:#fff;border-color:transparent}
+  .progress{height:8px;background:#e9e7f7;border-radius:999px;max-width:580px;margin:18px auto 0;overflow:hidden}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--teal));width:0;transition:.3s}
+
+  .match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:880px;margin:0 auto}
+  .tile{border:2px solid var(--line);background:#fff;border-radius:16px;min-height:84px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;cursor:pointer;font-weight:700;font-size:12.5px;color:var(--navy);transition:.16s;font-family:'Nunito';line-height:1.25}
+  .tile.en{font-family:'Fredoka';font-weight:600;font-size:16px}
+  .tile:hover{transform:translateY(-2px);border-color:var(--blue)}
+  .tile.sel{border-color:var(--gold);background:#fff8e7;box-shadow:var(--shadow-sm)}
+  .tile.gone{opacity:0;pointer-events:none;transform:scale(.7)}
+  .tile.wrong{border-color:var(--red);animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  .quiz-card{max-width:640px;margin:0 auto;text-align:center}
+  .q-prompt{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-sm);padding:26px 20px;margin-bottom:18px}
+  .q-prompt .emoji{font-size:54px;margin-bottom:6px}
+  .q-prompt .word{font-family:'Fredoka';font-weight:600;font-size:34px;color:var(--navy);line-height:1.12}
+  .q-prompt .qtext{font-family:'Fredoka';font-weight:500;font-size:24px;color:var(--navy);line-height:1.3}
+  .q-prompt .qtext .blk{color:var(--red);letter-spacing:1px}
+  .q-prompt .ipa{color:var(--teal);font-weight:700;margin-top:4px}
+  .q-prompt .sub{font-size:13px;color:#9a99b8;font-weight:700;margin-top:8px}
+  .opts{display:grid;gap:11px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .opt{font-family:'Fredoka';font-weight:500;font-size:17px;border:2px solid var(--line);background:#fff;color:var(--navy);padding:15px;border-radius:16px;cursor:pointer;transition:.14s;text-align:center;line-height:1.3}
+  .opt:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .opt.correct{background:#e6f7f3;border-color:var(--teal);color:var(--teal)}
+  .opt.bad{background:#fdeaef;border-color:var(--red);color:var(--red)}
+  .opt:disabled{cursor:default}
+  .opt.big{font-size:26px;font-family:'Fredoka';font-weight:600;padding:20px 14px}
+
+  .spell{max-width:540px;margin:0 auto;text-align:center}
+  .spell .big-speak{width:92px;height:92px;border-radius:50%;background:var(--gold);border:none;color:#fff;font-size:40px;cursor:pointer;box-shadow:var(--shadow);margin:6px auto 4px;display:grid;place-items:center;transition:.16s}
+  .spell .big-speak:hover{transform:scale(1.06)}
+  .spell .ru-hint{font-family:'Fredoka';font-weight:500;font-size:21px;color:var(--blue);margin:10px 0 16px;line-height:1.25}
+  .spell input{font-family:'Fredoka';font-weight:500;font-size:22px;text-align:center;width:100%;max-width:420px;padding:14px;border:2px solid var(--line);border-radius:16px;outline:none;color:var(--navy);transition:.16s}
+  .spell input:focus{border-color:var(--teal)}
+  .spell input.ok{border-color:var(--teal);background:#e6f7f3}
+  .spell input.no{border-color:var(--red);background:#fdeaef}
+  .spell .ans{margin-top:12px;font-weight:800;font-size:15px;min-height:22px}
+
+  .tip{background:#fff8e7;border:1.5px solid var(--gold);border-radius:14px;padding:11px 16px;font-weight:700;font-size:13.5px;color:var(--navy);margin-top:14px;text-align:left}
+  .feedback{text-align:center;font-family:'Fredoka';font-weight:600;font-size:18px;margin-top:16px;min-height:26px}
+  .scorebar{display:flex;gap:8px;justify-content:center;margin:0 auto 16px;flex-wrap:wrap}
+  .pill{font-weight:800;font-size:13px;padding:7px 15px;border-radius:999px;background:var(--soft);color:var(--navy)}
+  .pill.green{background:#e6f7f3;color:var(--teal)}.pill.red{background:#fdeaef;color:var(--red)}
+  .done{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:36px 22px;max-width:480px;margin:0 auto}
+  .done .em{font-size:58px}.done h3{font-family:'Fredoka';font-weight:600;font-size:25px;color:var(--navy);margin:8px 0}
+  .done p{color:#7d7c9c;font-weight:700;margin-bottom:18px}
+  footer{text-align:center;margin-top:40px;font-size:12.5px;color:#a6a5c2;font-weight:700}
+
+  @media(max-width:680px){
+    .modes{grid-template-columns:1fr 1fr}
+    .match-grid{grid-template-columns:repeat(2,1fr)}
+    .logo{font-size:32px}.titlebox{text-align:left}
+    header{justify-content:center;text-align:center}
+    .face .word{font-size:29px}.face .mean{font-size:22px}.face .emoji{font-size:50px}
+    .q-prompt .qtext{font-size:21px}.q-prompt .word{font-size:28px}
+  }
+</style>
+</head>
+<body>
+<div class=&quot;blob b1&quot;></div><div class=&quot;blob b2&quot;></div><div class=&quot;blob b3&quot;></div>
+
+<div class=&quot;wrap&quot;>
+  <header>
+    <div class=&quot;logo&quot;><span class=&quot;l1&quot;>N</span><span class=&quot;l2&quot;>e</span><span class=&quot;l3&quot;>x</span><span class=&quot;l4&quot;>u</span><span class=&quot;l5&quot;>s</span><small>insight academy</small></div>
+    <div class=&quot;titlebox&quot;><div class=&quot;t1&quot;>Real English Camp</div><div class=&quot;t2&quot;>Day 7 · Coco 🎸🌺 · ages 8–12</div></div>
+  </header>
+
+  <div class=&quot;ribbon&quot;>
+    <span>&amp;lt;GROW&amp;gt;</span><span>&amp;lt;LEARN&amp;gt;</span><span>&amp;lt;SUCCEED&amp;gt;</span><span>&amp;lt;DISCOVER&amp;gt;</span>
+    <span>&amp;lt;DREAM&amp;gt;</span><span>&amp;lt;CREATE&amp;gt;</span><span>&amp;lt;INSPIRE&amp;gt;</span><span>&amp;lt;THRIVE&amp;gt;</span>
+  </div>
+
+  <div class=&quot;panel&quot;>
+    <h2>1 · Choose a set</h2>
+    <div class=&quot;chiprow&quot; id=&quot;decks&quot;>
+      <button class=&quot;chip on d1&quot; data-set=&quot;fam&quot;><span class=&quot;dot&quot; style=&quot;background:var(--gold)&quot;></span>Family &amp;amp; Legacy</button>
+      <button class=&quot;chip d2&quot; data-set=&quot;col&quot;><span class=&quot;dot&quot; style=&quot;background:var(--teal)&quot;></span>Colors &amp;amp; Lights</button>
+      <button class=&quot;chip d3&quot; data-set=&quot;act&quot;><span class=&quot;dot&quot; style=&quot;background:var(--red)&quot;></span>Actions &amp;amp; Verbs</button>
+      <button class=&quot;chip d4&quot; data-set=&quot;all&quot;><span class=&quot;dot&quot; style=&quot;background:var(--navy)&quot;></span>All together</button>
+    </div>
+    <div class=&quot;decknote&quot; id=&quot;decknote&quot;>ℹ️ This task has its own content — the set above is not used here.</div>
+  </div>
+
+  <div class=&quot;panel&quot;>
+    <h2>2 · Choose a task</h2>
+    <div class=&quot;modes&quot; id=&quot;modes&quot;>
+      <button class=&quot;mode on&quot; data-mode=&quot;cards&quot;><span class=&quot;ico&quot;>🃏</span>Flashcards<small>flip + audio</small></button>
+      <button class=&quot;mode&quot; data-mode=&quot;match&quot;><span class=&quot;ico&quot;>🔗</span>Match<small>find the pair</small></button>
+      <button class=&quot;mode&quot; data-mode=&quot;quiz&quot;><span class=&quot;ico&quot;>✅</span>Quiz<small>pick the meaning</small></button>
+      <button class=&quot;mode&quot; data-mode=&quot;spell&quot;><span class=&quot;ico&quot;>⌨️</span>Spell it<small>listen &amp; type</small></button>
+      <button class=&quot;mode&quot; data-mode=&quot;poss&quot;><span class=&quot;ico&quot;>🧩</span>Possessive<small>my, his, their…</small></button>
+    </div>
+  </div>
+
+  <div class=&quot;toolbar&quot;>
+    <div class=&quot;toggle on&quot; id=&quot;autospeak&quot;><span class=&quot;switch&quot;></span><span>Auto-speak 🔊</span></div>
+    <div class=&quot;counter&quot; id=&quot;counter&quot;></div>
+  </div>
+
+  <div class=&quot;stage&quot; id=&quot;stage&quot;></div>
+
+  <footer>Nexus Insight Academy · Real English Camp · tap 🔊 to hear the pronunciation</footer>
+</div>
+
+<script>
+/* ===================== DATA (English) ===================== */
+const SETS={
+  fam:{name:&quot;Family &amp; Legacy&quot;,items:[
+    {en:&quot;Ofrenda&quot;,mean:&quot;a family altar with photos&quot;,ipa:&quot;/ɒˈfrendə/&quot;,emoji:&quot;🕯️&quot;},
+    {en:&quot;Ancestor&quot;,mean:&quot;a family member from the past&quot;,ipa:&quot;/ˈænsestə/&quot;,emoji:&quot;👴&quot;},
+    {en:&quot;Blessing&quot;,mean:&quot;a wish for good luck&quot;,ipa:&quot;/ˈblesɪŋ/&quot;,emoji:&quot;🙏&quot;},
+    {en:&quot;Spirit&quot;,mean:&quot;a soul or a ghost&quot;,ipa:&quot;/ˈspɪrɪt/&quot;,emoji:&quot;👻&quot;},
+    {en:&quot;Legacy&quot;,mean:&quot;something passed down through a family&quot;,ipa:&quot;/ˈleɡəsi/&quot;,emoji:&quot;🎁&quot;},
+    {en:&quot;Memory&quot;,mean:&quot;something you remember&quot;,ipa:&quot;/ˈmeməri/&quot;,emoji:&quot;💭&quot;},
+  ]},
+  col:{name:&quot;Colors &amp; Lights&quot;,items:[
+    {en:&quot;Golden&quot;,mean:&quot;bright like gold&quot;,ipa:&quot;/ˈɡəʊldən/&quot;,emoji:&quot;🟡&quot;},
+    {en:&quot;Vibrant&quot;,mean:&quot;very bright and energetic&quot;,ipa:&quot;/ˈvaɪbrənt/&quot;,emoji:&quot;🌈&quot;},
+    {en:&quot;Glowing&quot;,mean:&quot;sending out soft light&quot;,ipa:&quot;/ˈɡləʊɪŋ/&quot;,emoji:&quot;💡&quot;},
+    {en:&quot;Transparent&quot;,mean:&quot;you can see through it&quot;,ipa:&quot;/trænsˈpærənt/&quot;,emoji:&quot;🔍&quot;},
+    {en:&quot;Neon&quot;,mean:&quot;extremely bright and artificial&quot;,ipa:&quot;/ˈniːɒn/&quot;,emoji:&quot;🌃&quot;},
+    {en:&quot;Ethereal&quot;,mean:&quot;very light and heavenly&quot;,ipa:&quot;/ɪˈθɪəriəl/&quot;,emoji:&quot;✨&quot;},
+  ]},
+  act:{name:&quot;Actions &amp; Verbs&quot;,items:[
+    {en:&quot;Strum&quot;,mean:&quot;to play a guitar with your fingers&quot;,ipa:&quot;/strʌm/&quot;,emoji:&quot;🎸&quot;},
+    {en:&quot;Rehearse&quot;,mean:&quot;to practise a play or a song&quot;,ipa:&quot;/rɪˈhɜːs/&quot;,emoji:&quot;🎭&quot;},
+    {en:&quot;Perform&quot;,mean:&quot;to act or sing for an audience&quot;,ipa:&quot;/pəˈfɔːm/&quot;,emoji:&quot;🎤&quot;},
+    {en:&quot;Improvise&quot;,mean:&quot;to act without a script&quot;,ipa:&quot;/ˈɪmprəvaɪz/&quot;,emoji:&quot;🎹&quot;},
+    {en:&quot;Applaud&quot;,mean:&quot;to clap your hands for a show&quot;,ipa:&quot;/əˈplɔːd/&quot;,emoji:&quot;👏&quot;},
+    {en:&quot;Enunciate&quot;,mean:&quot;to speak words very clearly&quot;,ipa:&quot;/ɪˈnʌnsieɪt/&quot;,emoji:&quot;🗣️&quot;},
+  ]},
+};
+SETS.all={name:&quot;All together&quot;,items:[...SETS.fam.items,...SETS.col.items,...SETS.act.items]};
+
+/* Possessive adjectives: choose the correct one */
+const POSS=[
+  {pre:&quot;The boy loves &quot;,post:&quot; guitar.&quot;,correct:&quot;his&quot;,wrong:&quot;her&quot;,emoji:&quot;🎸&quot;},
+  {pre:&quot;The girl wants &quot;,post:&quot; photo back.&quot;,correct:&quot;her&quot;,wrong:&quot;his&quot;,emoji:&quot;🖼️&quot;},
+  {pre:&quot;We are happy because &quot;,post:&quot; camp is fun.&quot;,correct:&quot;our&quot;,wrong:&quot;their&quot;,emoji:&quot;🏕️&quot;},
+  {pre:&quot;The ancestors visit &quot;,post:&quot; living relatives.&quot;,correct:&quot;their&quot;,wrong:&quot;our&quot;,emoji:&quot;👪&quot;},
+  {pre:&quot;The dog wags &quot;,post:&quot; tail.&quot;,correct:&quot;its&quot;,wrong:&quot;their&quot;,emoji:&quot;🐕&quot;},
+  {pre:&quot;He is looking for &quot;,post:&quot; family photo.&quot;,correct:&quot;his&quot;,wrong:&quot;her&quot;,emoji:&quot;📷&quot;},
+  {pre:&quot;I visit the city with &quot;,post:&quot; friends.&quot;,correct:&quot;my&quot;,wrong:&quot;their&quot;,emoji:&quot;🧑‍🤝‍🧑&quot;},
+  {pre:&quot;She is holding &quot;,post:&quot; shoe again.&quot;,correct:&quot;her&quot;,wrong:&quot;his&quot;,emoji:&quot;👟&quot;},
+  {pre:&quot;The spirit animals guide people on &quot;,post:&quot; journey.&quot;,correct:&quot;their&quot;,wrong:&quot;our&quot;,emoji:&quot;🦋&quot;},
+  {pre:&quot;Please bring &quot;,post:&quot; costume tomorrow.&quot;,correct:&quot;your&quot;,wrong:&quot;their&quot;,emoji:&quot;🎭&quot;},
+];
+
+/* ===================== STATE ===================== */
+let curSet=&quot;fam&quot;,curMode=&quot;cards&quot;,autospeak=true,deck=[],idx=0;
+
+/* ===================== SPEECH ===================== */
+let voice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;}
+pickVoice();if(typeof speechSynthesis!==&quot;undefined&quot;)speechSynthesis.onvoiceschanged=pickVoice;
+function speak(t){if(!(&quot;speechSynthesis&quot;in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=&quot;en-GB&quot;;u.rate=.82;u.pitch=1.04;if(voice)u.voice=voice;speechSynthesis.speak(u);}
+
+/* ===================== HELPERS ===================== */
+const $=s=>document.querySelector(s);
+const stage=$(&quot;#stage&quot;);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function items(){return SETS[curSet].items}
+const usesDeck=m=>[&quot;cards&quot;,&quot;match&quot;,&quot;quiz&quot;,&quot;spell&quot;].includes(m);
+const esc=s=>s.replace(/&amp;/g,&quot;&amp;amp;&quot;).replace(/&quot;/g,&quot;&amp;quot;&quot;);
+
+/* ===================== ROUTER ===================== */
+function render(){
+  if(curMode===&quot;cards&quot;)$(&quot;#counter&quot;).textContent=`Card ${idx+1} of ${deck.length}`;
+  else if(usesDeck(curMode))$(&quot;#counter&quot;).textContent=`${items().length} items`;
+  else $(&quot;#counter&quot;).textContent=&quot;&quot;;
+  if(curMode===&quot;cards&quot;)renderCards();
+  else if(curMode===&quot;match&quot;)renderMatch();
+  else if(curMode===&quot;quiz&quot;)renderQuiz();
+  else if(curMode===&quot;spell&quot;)renderSpell();
+  else if(curMode===&quot;poss&quot;)renderPoss();
+}
+
+/* ---------- FLASHCARDS ---------- */
+function renderCards(){
+  const c=deck[idx],tag=SETS[curSet].name;
+  stage.innerHTML=`
+    <div class=&quot;fc-scene&quot;><div class=&quot;fc&quot; id=&quot;fc&quot;>
+      <div class=&quot;face front&quot;>
+        <div class=&quot;topbar&quot;><span class=&quot;tag&quot; style=&quot;background:var(--teal)&quot;>${tag}</span><button class=&quot;speak&quot; id=&quot;spk&quot;>🔊</button></div>
+        <div class=&quot;emoji&quot;>${c.emoji}</div><div class=&quot;word&quot;>${c.en}</div>${c.ipa?`<div class=&quot;ipa&quot;>${c.ipa}</div>`:&quot;&quot;}
+        <div class=&quot;hint&quot;>tap to flip ↻</div>
+      </div>
+      <div class=&quot;face back&quot;>
+        <div class=&quot;topbar&quot;><span class=&quot;tag&quot; style=&quot;background:var(--blue)&quot;>meaning</span><button class=&quot;speak&quot; id=&quot;spk2&quot;>🔊</button></div>
+        <div class=&quot;emoji&quot;>${c.emoji}</div><div class=&quot;mean&quot;>${c.mean}</div>
+        <div class=&quot;hint&quot;>tap to go back ↺</div>
+      </div>
+    </div></div>
+    <div class=&quot;progress&quot;><i style=&quot;width:${(idx+1)/deck.length*100}%&quot;></i></div>
+    <div class=&quot;fc-nav&quot;>
+      <button class=&quot;navbtn&quot; id=&quot;prev&quot;>← Back</button>
+      <button class=&quot;navbtn&quot; id=&quot;shuf&quot;>🔀 Shuffle</button>
+      <button class=&quot;navbtn primary&quot; id=&quot;next&quot;>Next →</button>
+    </div>`;
+  const fc=$(&quot;#fc&quot;);
+  fc.onclick=e=>{if(e.target.closest('.speak'))return;fc.classList.toggle(&quot;flip&quot;);};
+  const ds=ev=>{ev.stopPropagation();speak(c.en);ev.currentTarget.classList.remove(&quot;pulse&quot;);void ev.currentTarget.offsetWidth;ev.currentTarget.classList.add(&quot;pulse&quot;);};
+  $(&quot;#spk&quot;).onclick=ds;$(&quot;#spk2&quot;).onclick=ds;
+  $(&quot;#prev&quot;).onclick=()=>{idx=(idx-1+deck.length)%deck.length;render();maybeSpeak();};
+  $(&quot;#next&quot;).onclick=()=>{idx=(idx+1)%deck.length;render();maybeSpeak();};
+  $(&quot;#shuf&quot;).onclick=()=>{deck=shuffle(items());idx=0;render();maybeSpeak();};
+}
+function maybeSpeak(){if(autospeak&amp;&amp;curMode===&quot;cards&quot;)setTimeout(()=>speak(deck[idx].en),180);}
+
+/* ---------- MATCH ---------- */
+let mSel=null,mLeft=0,mStart=0;
+function renderMatch(){
+  const pool=shuffle(items()).slice(0,6);
+  mLeft=pool.length;mStart=Date.now();mSel=null;
+  const tiles=shuffle([...pool.map(p=>({type:&quot;en&quot;,pair:p.en,txt:p.en,sp:p.en})),...pool.map(p=>({type:&quot;ru&quot;,pair:p.en,txt:p.mean,sp:p.en}))]);
+  stage.innerHTML=`
+    <div class=&quot;scorebar&quot;><span class=&quot;pill&quot;>🔗 Match the word and its meaning</span><span class=&quot;pill green&quot; id=&quot;left&quot;>Left: ${mLeft}</span></div>
+    <div class=&quot;match-grid&quot; id=&quot;grid&quot;>${tiles.map((t,i)=>`<div class=&quot;tile ${t.type}&quot; data-i=&quot;${i}&quot; data-pair=&quot;${esc(t.pair)}&quot; data-sp=&quot;${esc(t.sp)}&quot;>${t.txt}</div>`).join(&quot;&quot;)}</div>
+    <div class=&quot;feedback&quot; id=&quot;fb&quot;></div>`;
+  $(&quot;#grid&quot;).querySelectorAll(&quot;.tile&quot;).forEach(el=>el.onclick=()=>matchClick(el));
+}
+function matchClick(el){
+  if(el.classList.contains(&quot;gone&quot;))return;
+  if(el.classList.contains(&quot;en&quot;))speak(el.dataset.sp);
+  if(!mSel){mSel=el;el.classList.add(&quot;sel&quot;);return;}
+  if(mSel===el){el.classList.remove(&quot;sel&quot;);mSel=null;return;}
+  if(mSel.dataset.pair===el.dataset.pair){
+    [mSel,el].forEach(x=>{x.classList.remove(&quot;sel&quot;);x.classList.add(&quot;gone&quot;);});
+    mSel=null;mLeft--;$(&quot;#left&quot;).textContent=&quot;Left: &quot;+mLeft;
+    if(mLeft===0){const s=Math.round((Date.now()-mStart)/1000);$(&quot;#fb&quot;).innerHTML=`🎉 Great! All pairs in <b>${s} sec</b>!`;setTimeout(()=>matchDone(s),600);}
+  }else{
+    const a=el,b=mSel;a.classList.add(&quot;wrong&quot;);b.classList.add(&quot;wrong&quot;);
+    setTimeout(()=>{a.classList.remove(&quot;wrong&quot;,&quot;sel&quot;);b.classList.remove(&quot;wrong&quot;,&quot;sel&quot;);},380);mSel=null;
+  }
+}
+function matchDone(s){stage.innerHTML=`<div class=&quot;done&quot;><div class=&quot;em&quot;>🏆</div><h3>Well done!</h3><p>All pairs in ${s} seconds.</p><button class=&quot;navbtn primary&quot; onclick=&quot;renderMatch()&quot;>Play again 🔀</button></div>`;}
+
+/* ---------- QUIZ ---------- */
+let qL=[],qi=0,qS=0,qW=0;
+function renderQuiz(){qL=shuffle(items());qi=0;qS=0;qW=0;quizStep();}
+function quizStep(){
+  if(qi>=qL.length){stage.innerHTML=`<div class=&quot;done&quot;><div class=&quot;em&quot;>${qS>=qW?&quot;🌟&quot;:&quot;💪&quot;}</div><h3>Quiz complete!</h3><p>Correct: ${qS} · Wrong: ${qW}</p><button class=&quot;navbtn primary&quot; onclick=&quot;renderQuiz()&quot;>Play again ✅</button></div>`;return;}
+  const c=qL[qi],wrongs=shuffle(items().filter(x=>x.mean!==c.mean)).slice(0,3),opts=shuffle([c,...wrongs]);
+  stage.innerHTML=`
+    <div class=&quot;scorebar&quot;><span class=&quot;pill&quot;>Question ${qi+1}/${qL.length}</span><span class=&quot;pill green&quot;>✔ ${qS}</span><span class=&quot;pill red&quot;>✘ ${qW}</span></div>
+    <div class=&quot;quiz-card&quot;>
+      <div class=&quot;q-prompt&quot;><div class=&quot;emoji&quot;>${c.emoji}</div><div class=&quot;word&quot;>${c.en}</div>${c.ipa?`<div class=&quot;ipa&quot;>${c.ipa}</div>`:&quot;&quot;}<div class=&quot;sub&quot;>Pick the meaning · 🔊 listen</div><button class=&quot;speak&quot; id=&quot;qspk&quot; style=&quot;margin:12px auto 0&quot;>🔊</button></div>
+      <div class=&quot;opts&quot; id=&quot;opts&quot;>${opts.map(o=>`<button class=&quot;opt&quot; data-m=&quot;${esc(o.mean)}&quot;>${o.mean}</button>`).join(&quot;&quot;)}</div>
+      <div class=&quot;feedback&quot; id=&quot;fb&quot;></div>
+    </div>`;
+  $(&quot;#qspk&quot;).onclick=()=>speak(c.en);
+  if(autospeak)setTimeout(()=>speak(c.en),150);
+  $(&quot;#opts&quot;).querySelectorAll(&quot;.opt&quot;).forEach(b=>b.onclick=()=>{
+    const all=$(&quot;#opts&quot;).querySelectorAll(&quot;.opt&quot;);all.forEach(x=>x.disabled=true);
+    if(b.dataset.m===esc(c.mean)){b.classList.add(&quot;correct&quot;);qS++;$(&quot;#fb&quot;).innerHTML=&quot;✅ Correct!&quot;;}
+    else{b.classList.add(&quot;bad&quot;);qW++;$(&quot;#fb&quot;).innerHTML=&quot;❌ Answer: <b>&quot;+c.mean+&quot;</b>&quot;;all.forEach(x=>{if(x.dataset.m===esc(c.mean))x.classList.add(&quot;correct&quot;);});}
+    qi++;setTimeout(quizStep,1150);
+  });
+}
+
+/* ---------- SPELL ---------- */
+let sL=[],si=0,sS=0,sW=0;
+function renderSpell(){sL=shuffle(items());si=0;sS=0;sW=0;spellStep();}
+function spellStep(){
+  if(si>=sL.length){stage.innerHTML=`<div class=&quot;done&quot;><div class=&quot;em&quot;>${sS>=sW?&quot;✨&quot;:&quot;💪&quot;}</div><h3>Done!</h3><p>Correct: ${sS} · Wrong: ${sW}</p><button class=&quot;navbtn primary&quot; onclick=&quot;renderSpell()&quot;>Play again ⌨️</button></div>`;return;}
+  const c=sL[si];
+  stage.innerHTML=`
+    <div class=&quot;scorebar&quot;><span class=&quot;pill&quot;>Item ${si+1}/${sL.length}</span><span class=&quot;pill green&quot;>✔ ${sS}</span><span class=&quot;pill red&quot;>✘ ${sW}</span></div>
+    <div class=&quot;spell&quot;>
+      <button class=&quot;big-speak&quot; id=&quot;bspk&quot;>🔊</button>
+      <div style=&quot;font-weight:800;color:#9a99b8;font-size:13px&quot;>Listen and type it in English</div>
+      <div class=&quot;ru-hint&quot;>${c.emoji} ${c.mean}</div>
+      <input id=&quot;sin&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;off&quot; spellcheck=&quot;false&quot; placeholder=&quot;type here...&quot;>
+      <div class=&quot;ans&quot; id=&quot;ans&quot;></div>
+      <div class=&quot;fc-nav&quot; style=&quot;margin-top:16px&quot;><button class=&quot;navbtn&quot; id=&quot;reveal&quot;>👀 Reveal</button><button class=&quot;navbtn primary&quot; id=&quot;check&quot;>Check ✓</button></div>
+    </div>`;
+  const inp=$(&quot;#sin&quot;);inp.focus();
+  $(&quot;#bspk&quot;).onclick=()=>speak(c.en);setTimeout(()=>speak(c.en),150);
+  const norm=x=>x.trim().toLowerCase().replace(/[.!?,]/g,&quot;&quot;).replace(/\s+/g,&quot; &quot;);
+  const check=()=>{const v=inp.value;if(!v.trim())return;inp.disabled=true;
+    if(norm(v)===norm(c.en)){inp.classList.add(&quot;ok&quot;);$(&quot;#ans&quot;).innerHTML=&quot;✅ Correct!&quot;;$(&quot;#ans&quot;).style.color=&quot;var(--teal)&quot;;sS++;}
+    else{inp.classList.add(&quot;no&quot;);$(&quot;#ans&quot;).innerHTML=&quot;❌ Answer: <b>&quot;+c.en+&quot;</b>&quot;;$(&quot;#ans&quot;).style.color=&quot;var(--red)&quot;;sW++;}
+    si++;setTimeout(spellStep,1350);};
+  $(&quot;#check&quot;).onclick=check;
+  $(&quot;#reveal&quot;).onclick=()=>{$(&quot;#ans&quot;).innerHTML=&quot;✏️ &quot;+c.en;$(&quot;#ans&quot;).style.color=&quot;var(--blue)&quot;;};
+  inp.onkeydown=e=>{if(e.key===&quot;Enter&quot;)check();};
+}
+
+/* ---------- POSSESSIVE ADJECTIVES ---------- */
+let pL=[],pi=0,pS=0,pW=0;
+function renderPoss(){pL=shuffle(POSS);pi=0;pS=0;pW=0;possStep();}
+function possStep(){
+  if(pi>=pL.length){stage.innerHTML=`<div class=&quot;done&quot;><div class=&quot;em&quot;>${pS>=pW?&quot;🧩🌟&quot;:&quot;💪&quot;}</div><h3>Done!</h3><p>Correct: ${pS} of ${pL.length}</p><button class=&quot;navbtn primary&quot; onclick=&quot;renderPoss()&quot;>Play again 🧩</button></div>`;return;}
+  const c=pL[pi],opts=shuffle([c.correct,c.wrong]),full=c.pre+c.correct+c.post;
+  stage.innerHTML=`
+    <div class=&quot;scorebar&quot;><span class=&quot;pill&quot;>Possessive ${pi+1}/${pL.length}</span><span class=&quot;pill green&quot;>✔ ${pS}</span><span class=&quot;pill red&quot;>✘ ${pW}</span></div>
+    <div class=&quot;quiz-card&quot;>
+      <div class=&quot;q-prompt&quot;><div class=&quot;emoji&quot;>${c.emoji}</div><div class=&quot;qtext&quot;>${c.pre}<span class=&quot;blk&quot;>____</span>${c.post}</div><div class=&quot;sub&quot;>Choose the correct word</div></div>
+      <div class=&quot;opts two&quot; id=&quot;opts&quot;>${opts.map(o=>`<button class=&quot;opt big&quot; data-v=&quot;${esc(o)}&quot;>${o}</button>`).join(&quot;&quot;)}</div>
+      <div class=&quot;feedback&quot; id=&quot;fb&quot;></div>
+      <div id=&quot;tipbox&quot;></div>
+    </div>`;
+  $(&quot;#opts&quot;).querySelectorAll(&quot;.opt&quot;).forEach(b=>b.onclick=()=>{
+    const all=$(&quot;#opts&quot;).querySelectorAll(&quot;.opt&quot;);all.forEach(x=>x.disabled=true);
+    const right=$(&quot;#opts&quot;).querySelector(`.opt[data-v=&quot;${esc(c.correct)}&quot;]`);
+    if(b.dataset.v===esc(c.correct)){b.classList.add(&quot;correct&quot;);pS++;$(&quot;#fb&quot;).innerHTML=&quot;✅ &quot;+full;}
+    else{b.classList.add(&quot;bad&quot;);if(right)right.classList.add(&quot;correct&quot;);pW++;$(&quot;#fb&quot;).innerHTML=&quot;❌ &quot;+full;}
+    speak(full);
+    $(&quot;#tipbox&quot;).innerHTML=`<div class=&quot;tip&quot;>💡 my = me · your = you · his = a boy · her = a girl · its = a thing · our = us · their = them</div>`;
+    pi++;setTimeout(possStep,2100);
+  });
+}
+
+/* ===================== EVENTS ===================== */
+$(&quot;#decks&quot;).querySelectorAll(&quot;.chip&quot;).forEach(b=>b.onclick=()=>{
+  $(&quot;#decks&quot;).querySelectorAll(&quot;.chip&quot;).forEach(x=>x.classList.remove(&quot;on&quot;,&quot;d1&quot;,&quot;d2&quot;,&quot;d3&quot;,&quot;d4&quot;));
+  const m={fam:&quot;d1&quot;,col:&quot;d2&quot;,act:&quot;d3&quot;,all:&quot;d4&quot;};b.classList.add(&quot;on&quot;,m[b.dataset.set]);
+  curSet=b.dataset.set;deck=shuffle(items());idx=0;if(usesDeck(curMode))render();
+});
+$(&quot;#modes&quot;).querySelectorAll(&quot;.mode&quot;).forEach(b=>b.onclick=()=>{
+  $(&quot;#modes&quot;).querySelectorAll(&quot;.mode&quot;).forEach(x=>x.classList.remove(&quot;on&quot;));
+  b.classList.add(&quot;on&quot;);curMode=b.dataset.mode;
+  const special=!usesDeck(curMode);
+  $(&quot;#decks&quot;).classList.toggle(&quot;disabled&quot;,special);
+  $(&quot;#decknote&quot;).classList.toggle(&quot;show&quot;,special);
+  if(curMode===&quot;cards&quot;){deck=shuffle(items());idx=0;}
+  render();
+});
+$(&quot;#autospeak&quot;).onclick=()=>{autospeak=!autospeak;$(&quot;#autospeak&quot;).classList.toggle(&quot;on&quot;,autospeak);};
+document.addEventListener(&quot;keydown&quot;,e=>{
+  if(curMode!==&quot;cards&quot;)return;
+  if(e.key===&quot;ArrowRight&quot;){idx=(idx+1)%deck.length;render();maybeSpeak();}
+  if(e.key===&quot;ArrowLeft&quot;){idx=(idx-1+deck.length)%deck.length;render();maybeSpeak();}
+  if(e.key===&quot; &quot;){e.preventDefault();$(&quot;#fc&quot;)&amp;&amp;$(&quot;#fc&quot;).classList.toggle(&quot;flip&quot;);}
+});
+
+deck=shuffle(items());render();
+</script>
+</body>
+</html>
+"></iframe>
+  <iframe id="frameGame"  class="appframe hide" title="Team Game"            srcdoc="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
+<title>Nexus · Music Arena · Day 7 · Team Game</title>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin>
+<link href=&quot;https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+<style>
+  :root{
+    --blue:#1927A1;--gold:#FABC1D;--red:#E4003D;--teal:#1BA4B0;--navy:#22235C;
+    --ink:#2a2d52;--paper:#fbfaff;--card:#fff;--soft:#eef1ff;--line:#e6e3f3;
+    --shadow:0 22px 50px -20px rgba(34,35,92,.4);--shadow-sm:0 10px 26px -14px rgba(34,35,92,.32);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Nunito',sans-serif;color:var(--ink);min-height:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background:
+      radial-gradient(820px 520px at 10% -10%, rgba(250,188,29,.16), transparent 60%),
+      radial-gradient(760px 560px at 100% 0%, rgba(27,164,176,.16), transparent 58%),
+      radial-gradient(720px 620px at 85% 115%, rgba(228,0,61,.10), transparent 60%),
+      var(--paper);}
+  .blob{position:fixed;border-radius:50%;filter:blur(10px);opacity:.10;z-index:0;pointer-events:none}
+  .b1{width:200px;height:200px;background:var(--gold);top:14%;left:-50px;animation:fl 11s ease-in-out infinite}
+  .b2{width:150px;height:150px;background:var(--teal);bottom:6%;left:5%;animation:fl 9s ease-in-out infinite reverse}
+  .b3{width:170px;height:170px;background:var(--red);top:20%;right:-40px;animation:fl 13s ease-in-out infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:24px 18px 70px}
+
+  header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+  .logo{font-family:'Fredoka';font-weight:700;font-size:38px;line-height:1;letter-spacing:-1px}
+  .logo .a{color:var(--blue)}.logo .b{color:var(--gold)}.logo .c{color:var(--red)}.logo .d{color:var(--teal)}.logo .e{color:var(--red)}
+  .logo small{display:block;font-family:'Nunito';font-weight:800;font-size:12px;letter-spacing:3px;color:var(--navy);margin-top:1px}
+  .gtitle{text-align:right}
+  .gtitle .t1{font-family:'Fredoka';font-weight:600;font-size:20px;color:var(--navy)}
+  .gtitle .t2{font-size:12.5px;font-weight:800;color:var(--teal)}
+
+  .hero{text-align:center;margin:6px 0 22px}
+  .hero h1{font-family:'Fredoka';font-weight:700;font-size:46px;color:var(--navy);line-height:1;letter-spacing:-1px}
+  .hero h1 .fire{color:var(--red)}
+  .hero p{font-weight:800;color:#8a89aa;margin-top:8px;font-size:15px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-sm);padding:22px}
+  h2.sec{font-family:'Fredoka';font-weight:600;font-size:13px;color:var(--navy);letter-spacing:.5px;margin-bottom:12px;text-transform:uppercase;opacity:.65}
+
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+  .stepper{display:flex;align-items:center;gap:12px}
+  .stepper button{width:42px;height:42px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:22px;font-weight:900;color:var(--navy);cursor:pointer;transition:.15s}
+  .stepper button:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .stepper .num{font-family:'Fredoka';font-weight:600;font-size:30px;color:var(--blue);min-width:34px;text-align:center}
+  .teamlist{display:grid;gap:10px;margin-bottom:8px}
+  .teamrow{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px}
+  .teamrow .badge{width:30px;height:30px;border-radius:50%;flex:0 0 auto;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
+  .teamrow input{flex:1;border:none;outline:none;font-family:'Fredoka';font-weight:600;font-size:19px;color:var(--navy);background:transparent}
+  .chiprow{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{font-weight:800;font-size:14px;border:2px solid var(--line);background:#fff;color:var(--navy);padding:9px 16px;border-radius:999px;cursor:pointer;transition:.16s;display:flex;align-items:center;gap:7px}
+  .chip:hover{transform:translateY(-2px);border-color:var(--blue)}
+  .chip .dot{width:9px;height:9px;border-radius:50%}
+  .chip.on{color:#fff;border-color:transparent;box-shadow:var(--shadow-sm)}
+  .chip.on.k1{background:var(--gold)}.chip.on.k2{background:var(--teal)}.chip.on.k3{background:var(--red)}.chip.on.k4{background:var(--navy)}
+
+  .btn{font-family:'Fredoka';font-weight:600;font-size:18px;border:2px solid var(--line);background:#fff;color:var(--navy);padding:14px 26px;border-radius:999px;cursor:pointer;transition:.16s;display:inline-flex;align-items:center;gap:9px}
+  .btn:hover{transform:translateY(-2px);border-color:var(--blue)}
+  .btn.go{background:var(--red);color:#fff;border-color:transparent;font-size:20px;box-shadow:var(--shadow-sm)}
+  .btn.teal{background:var(--teal);color:#fff;border-color:transparent}
+  .btn.gold{background:var(--gold);color:#fff;border-color:transparent}
+  .btn.ghost{background:#fff}
+  .center{text-align:center}
+
+  .scoreboard{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:18px}
+  .score{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 16px;min-width:120px;text-align:center;transition:.2s;position:relative}
+  .score.active{border-color:transparent;box-shadow:var(--shadow);transform:translateY(-3px)}
+  .score .nm{font-family:'Fredoka';font-weight:600;font-size:16px;display:flex;align-items:center;gap:7px;justify-content:center}
+  .score .nm .badge{width:14px;height:14px;border-radius:50%}
+  .score .pts{font-family:'Fredoka';font-weight:700;font-size:34px;line-height:1;margin-top:2px}
+  .score .turnflag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:900;color:#fff;padding:2px 10px;border-radius:999px;white-space:nowrap;opacity:0;transition:.2s}
+  .score.active .turnflag{opacity:1}
+  .roundinfo{text-align:center;font-weight:800;color:#8a89aa;font-size:14px;margin-bottom:14px}
+
+  .turnbanner{text-align:center;margin-bottom:18px}
+  .turnbanner .who{font-family:'Fredoka';font-weight:700;font-size:32px;line-height:1.05}
+  .turnbanner .sub{font-weight:800;color:#8a89aa;margin-top:4px}
+
+  .picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 auto 18px;max-width:820px}
+  .slot{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 12px;text-align:center;transition:.12s}
+  .slot .ico{font-size:28px}
+  .slot .lab{font-family:'Fredoka';font-weight:600;font-size:16px;margin-top:3px;color:var(--navy)}
+  .slot .desc{font-weight:700;font-size:11.5px;color:#8a89aa;margin-top:5px;line-height:1.35}
+  .slot .meta{font-family:'Fredoka';font-weight:600;font-size:11.5px;margin-top:6px}
+  .slot.hot{border-color:var(--gold);background:#fff8e7;transform:scale(1.05);box-shadow:var(--shadow-sm)}
+  .slot.win{border-color:var(--teal);background:#e6f7f3;transform:scale(1.07);box-shadow:var(--shadow)}
+
+  .challenge{background:linear-gradient(165deg,#fff,#f4f6ff);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:30px 22px;max-width:660px;margin:0 auto;text-align:center;position:relative}
+  .ctype{display:inline-flex;align-items:center;gap:8px;font-family:'Fredoka';font-weight:600;font-size:13px;letter-spacing:.5px;color:#fff;padding:6px 16px;border-radius:999px;margin-bottom:14px}
+  .star{position:absolute;top:14px;right:16px;font-family:'Fredoka';font-weight:700;font-size:13px;color:var(--gold);background:#fff7e0;border:1.5px solid var(--gold);padding:5px 12px;border-radius:999px}
+  .cprompt{font-weight:800;color:#7d7c9c;font-size:15px;margin-bottom:8px;line-height:1.4}
+  .cemoji{font-size:64px;line-height:1;filter:drop-shadow(0 6px 10px rgba(34,35,92,.18))}
+  .cphrase{font-family:'Fredoka';font-weight:600;font-size:34px;color:var(--navy);line-height:1.12;margin-top:4px}
+  .hidden-word{background:var(--navy);color:#fff;border-radius:18px;padding:22px;font-family:'Fredoka';font-weight:600;font-size:13px;letter-spacing:1px}
+  .reveal-secret{font-size:30px;line-height:1.15}
+  .speak{background:var(--gold);border:none;width:54px;height:54px;border-radius:50%;cursor:pointer;color:#fff;font-size:24px;box-shadow:var(--shadow-sm);transition:.15s;display:inline-grid;place-items:center;margin-top:14px}
+  .speak:hover{transform:scale(1.08)}
+  .big-speak{width:90px;height:90px;border-radius:50%;background:var(--gold);border:none;color:#fff;font-size:40px;cursor:pointer;box-shadow:var(--shadow);margin:8px auto;display:grid;place-items:center;transition:.15s}
+  .big-speak:hover{transform:scale(1.06)}
+
+  .timer{font-family:'Fredoka';font-weight:700;font-size:40px;color:var(--navy);margin:14px 0 4px}
+  .timer.low{color:var(--red);animation:tick .5s infinite alternate}
+  @keyframes tick{from{transform:scale(1)}to{transform:scale(1.08)}}
+  .tbar{height:10px;background:#e9e7f7;border-radius:999px;overflow:hidden;max-width:380px;margin:6px auto 0}
+  .tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));width:100%;transition:width 1s linear}
+
+  .lcount{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0}
+  .lcount button{width:56px;height:56px;border-radius:18px;border:2px solid var(--line);background:#fff;font-size:28px;font-weight:900;color:var(--navy);cursor:pointer}
+  .lcount .n{font-family:'Fredoka';font-weight:700;font-size:54px;color:var(--teal);min-width:70px}
+
+  .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+  .pop{animation:pop .4s ease}
+  @keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+
+  .winner{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:40px 24px;max-width:520px;margin:0 auto}
+  .winner .cup{font-size:80px}
+  .winner h2{font-family:'Fredoka';font-weight:700;font-size:34px;color:var(--navy);margin:6px 0}
+  .winner .champ{font-family:'Fredoka';font-weight:700;font-size:26px}
+  .final{margin:16px 0;display:grid;gap:8px;text-align:left;max-width:300px;margin-left:auto;margin-right:auto}
+  .final .fr{display:flex;justify-content:space-between;font-weight:800;background:var(--soft);padding:9px 14px;border-radius:12px}
+
+  .rules{margin-top:18px;font-size:13px;color:#9a99b8;font-weight:700;text-align:center;line-height:1.7}
+  .legend{display:grid;gap:10px}
+  .leg{display:flex;align-items:flex-start;gap:13px;background:#fff;border:2px solid var(--line);border-left-width:6px;border-radius:14px;padding:12px 16px}
+  .leg .lico{font-size:26px;line-height:1.1;flex:0 0 auto}
+  .leg .ltext{flex:1}
+  .leg .ltitle{font-family:'Fredoka';font-weight:600;font-size:16px;color:var(--navy);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .leg .lpts{font-family:'Fredoka';font-weight:600;font-size:12px;padding:2px 10px;border-radius:999px;color:#fff}
+  .leg .ldesc{font-weight:700;font-size:13px;color:#7d7c9c;margin-top:3px;line-height:1.45}
+  footer{text-align:center;margin-top:36px;font-size:12.5px;color:#a6a5c2;font-weight:700}
+  .hide{display:none!important}
+
+  @media(max-width:680px){
+    .hero h1{font-size:34px}.logo{font-size:30px}.gtitle{text-align:left}
+    header{justify-content:center}.cphrase{font-size:27px}
+  }
+</style>
+</head>
+<body>
+<div class=&quot;blob b1&quot;></div><div class=&quot;blob b2&quot;></div><div class=&quot;blob b3&quot;></div>
+
+<div class=&quot;wrap&quot;>
+  <header>
+    <div class=&quot;logo&quot;><span class=&quot;a&quot;>N</span><span class=&quot;b&quot;>e</span><span class=&quot;c&quot;>x</span><span class=&quot;d&quot;>u</span><span class=&quot;e&quot;>s</span><small>insight academy</small></div>
+    <div class=&quot;gtitle&quot;><div class=&quot;t1&quot;>Real English Camp</div><div class=&quot;t2&quot;>Day 7 · Coco · Team Game · ages 8–12</div></div>
+  </header>
+
+  <div class=&quot;hero&quot;>
+    <h1>Music Arena <span class=&quot;fire&quot;>🎸</span></h1>
+    <p>Team battle · everyday English phrases</p>
+  </div>
+
+  <!-- SETUP -->
+  <div id=&quot;setup&quot; class=&quot;card&quot;>
+    <h2 class=&quot;sec&quot;>1 · Teams</h2>
+    <div class=&quot;row&quot;>
+      <div class=&quot;stepper&quot;>
+        <button id=&quot;minus&quot;>−</button><div class=&quot;num&quot; id=&quot;tcount&quot;>2</div><button id=&quot;plus&quot;>+</button>
+        <span style=&quot;font-weight:800;color:#8a89aa&quot;>teams (2–4)</span>
+      </div>
+    </div>
+    <div class=&quot;teamlist&quot; id=&quot;teamlist&quot;></div>
+
+    <h2 class=&quot;sec&quot; style=&quot;margin-top:18px&quot;>2 · Phrase set</h2>
+    <div class=&quot;chiprow&quot; id=&quot;decks&quot;>
+      <button class=&quot;chip on k1&quot; data-set=&quot;phr&quot;><span class=&quot;dot&quot; style=&quot;background:var(--gold)&quot;></span>Everyday</button>
+      <button class=&quot;chip k2&quot; data-set=&quot;stage&quot;><span class=&quot;dot&quot; style=&quot;background:var(--teal)&quot;></span>On stage</button>
+      <button class=&quot;chip k3&quot; data-set=&quot;fam&quot;><span class=&quot;dot&quot; style=&quot;background:var(--red)&quot;></span>Family &amp;amp; memory</button>
+      <button class=&quot;chip k4&quot; data-set=&quot;all&quot;><span class=&quot;dot&quot; style=&quot;background:var(--navy)&quot;></span>All together</button>
+    </div>
+
+    <h2 class=&quot;sec&quot; style=&quot;margin-top:18px&quot;>3 · Length</h2>
+    <div class=&quot;chiprow&quot; id=&quot;rounds&quot;>
+      <button class=&quot;chip on k2&quot; data-r=&quot;2&quot;>Short · 2 rounds</button>
+      <button class=&quot;chip k2&quot; data-r=&quot;3&quot;>Normal · 3 rounds</button>
+      <button class=&quot;chip k2&quot; data-r=&quot;4&quot;>Long · 4 rounds</button>
+    </div>
+
+    <h2 class=&quot;sec&quot; style=&quot;margin-top:18px&quot;>Challenges in the game</h2>
+    <div class=&quot;legend&quot; id=&quot;legend&quot;></div>
+
+    <div class=&quot;center&quot; style=&quot;margin-top:24px&quot;><button class=&quot;btn go&quot; id=&quot;start&quot;>🚀 Start game!</button></div>
+
+    <div class=&quot;rules&quot;>
+      How to play: teams take turns. On your turn, tap &quot;Random challenge&quot; — a task is drawn.<br>
+      The teacher keeps score with the ✅ / ❌ buttons. The team with the most points after all rounds wins! 🏆
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div id=&quot;game&quot; class=&quot;hide&quot;>
+    <div class=&quot;scoreboard&quot; id=&quot;scoreboard&quot;></div>
+    <div class=&quot;roundinfo&quot; id=&quot;roundinfo&quot;></div>
+    <div class=&quot;turnbanner&quot; id=&quot;turnbanner&quot;></div>
+    <div id=&quot;pickphase&quot; class=&quot;center&quot;>
+      <div class=&quot;picker&quot; id=&quot;picker&quot;></div>
+      <button class=&quot;btn go&quot; id=&quot;spin&quot;>🎲 Random challenge</button>
+    </div>
+    <div id=&quot;challengephase&quot; class=&quot;hide&quot;></div>
+    <div class=&quot;center&quot; style=&quot;margin-top:22px&quot;><button class=&quot;btn ghost&quot; id=&quot;quit&quot; style=&quot;font-size:14px;padding:9px 18px&quot;>⟲ New game</button></div>
+  </div>
+
+  <div id=&quot;winscreen&quot; class=&quot;hide&quot;></div>
+  <footer>Nexus Insight Academy · Real English Camp · 🔊 tap to hear the pronunciation</footer>
+</div>
+
+<script>
+/* ===== DATA: Coco everyday phrases ===== */
+const SETS={
+  phr:[
+    {en:&quot;Watch your step!&quot;,emoji:&quot;👣&quot;},{en:&quot;Welcome!&quot;,emoji:&quot;👋&quot;},
+    {en:&quot;Follow me!&quot;,emoji:&quot;👉&quot;},{en:&quot;This way, please.&quot;,emoji:&quot;➡️&quot;},
+    {en:&quot;Don't worry!&quot;,emoji:&quot;🙂&quot;},{en:&quot;Let's go!&quot;,emoji:&quot;🏃&quot;},
+  ],
+  stage:[
+    {en:&quot;Let's perform!&quot;,emoji:&quot;🎤&quot;},{en:&quot;Don't be nervous!&quot;,emoji:&quot;😌&quot;},
+    {en:&quot;You did great!&quot;,emoji:&quot;👏&quot;},{en:&quot;Let's rehearse!&quot;,emoji:&quot;🎭&quot;},{en:&quot;Take a bow!&quot;,emoji:&quot;🙇&quot;},
+  ],
+  fam:[
+    {en:&quot;I remember you.&quot;,emoji:&quot;💭&quot;},{en:&quot;I'm proud of you.&quot;,emoji:&quot;🥹&quot;},
+    {en:&quot;Never forget!&quot;,emoji:&quot;🌺&quot;},{en:&quot;We are family.&quot;,emoji:&quot;👪&quot;},{en:&quot;I love you.&quot;,emoji:&quot;❤️&quot;},
+  ],
+};
+SETS.all=[...SETS.phr,...SETS.stage,...SETS.fam];
+
+const COLORS=[&quot;var(--gold)&quot;,&quot;var(--teal)&quot;,&quot;var(--red)&quot;,&quot;var(--blue)&quot;];
+const DEFNAMES=[&quot;Team Musicians&quot;,&quot;Team Spirits&quot;,&quot;Team Dreamers&quot;,&quot;Team Stars&quot;];
+
+/* challenge types */
+const CHAL=[
+  {key:&quot;act&quot;,   ico:&quot;🎭&quot;, lab:&quot;Act it out&quot;, color:&quot;var(--red)&quot;,  pts:2, time:45, desc:&quot;Act out the phrase — your team guesses it&quot;, meta:&quot;45 sec · 2 pts&quot;},
+  {key:&quot;repeat&quot;,ico:&quot;🔁&quot;, lab:&quot;Repeat&quot;,     color:&quot;var(--gold)&quot;, pts:1, time:0,  desc:&quot;Listen and repeat it with good pronunciation&quot;, meta:&quot;1 pt&quot;},
+  {key:&quot;explain&quot;,ico:&quot;💡&quot;,lab:&quot;Explain it&quot;, color:&quot;var(--teal)&quot;, pts:1, time:0,  desc:&quot;Say what it means or when you would use it&quot;, meta:&quot;1 pt&quot;},
+  {key:&quot;useit&quot;, ico:&quot;🗣️&quot;, lab:&quot;Use it!&quot;,    color:&quot;var(--blue)&quot;, pts:2, time:0,  desc:&quot;Act a short scene where the phrase fits&quot;, meta:&quot;2 pts&quot;},
+  {key:&quot;light&quot;, ico:&quot;⚡&quot;, lab:&quot;Lightning&quot;,  color:&quot;#7a3cc0&quot;,      pts:0, time:30, desc:&quot;Name as many phrases in English in 30 sec&quot;, meta:&quot;+1 each&quot;},
+];
+
+/* ===== STATE ===== */
+let teams=[],curTeam=0,deck=&quot;phr&quot;,totalRounds=2,round=1,numTeams=2,timerId=null,lightCount=0;
+
+/* ===== SPEECH ===== */
+let voice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;}
+pickVoice();if(typeof speechSynthesis!==&quot;undefined&quot;)speechSynthesis.onvoiceschanged=pickVoice;
+function speak(t){if(!(&quot;speechSynthesis&quot;in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=&quot;en-GB&quot;;u.rate=.82;u.pitch=1.05;if(voice)u.voice=voice;speechSynthesis.speak(u);}
+
+/* ===== HELPERS ===== */
+const $=s=>document.querySelector(s);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ===== SETUP ===== */
+function buildTeamInputs(){
+  const list=$(&quot;#teamlist&quot;);list.innerHTML=&quot;&quot;;
+  for(let i=0;i<numTeams;i++){
+    const nm=(teams[i]&amp;&amp;teams[i].name)||DEFNAMES[i];
+    const div=document.createElement(&quot;div&quot;);div.className=&quot;teamrow&quot;;
+    div.innerHTML=`<span class=&quot;badge&quot; style=&quot;background:${COLORS[i]}&quot;></span><input value=&quot;${nm}&quot; data-i=&quot;${i}&quot; maxlength=&quot;22&quot;>`;
+    list.appendChild(div);
+  }
+}
+$(&quot;#plus&quot;).onclick=()=>{if(numTeams<4){numTeams++;$(&quot;#tcount&quot;).textContent=numTeams;buildTeamInputs();}};
+$(&quot;#minus&quot;).onclick=()=>{if(numTeams>2){numTeams--;$(&quot;#tcount&quot;).textContent=numTeams;buildTeamInputs();}};
+$(&quot;#decks&quot;).querySelectorAll(&quot;.chip&quot;).forEach(b=>b.onclick=()=>{
+  $(&quot;#decks&quot;).querySelectorAll(&quot;.chip&quot;).forEach(x=>x.classList.remove(&quot;on&quot;,&quot;k1&quot;,&quot;k2&quot;,&quot;k3&quot;,&quot;k4&quot;));
+  const m={phr:&quot;k1&quot;,stage:&quot;k2&quot;,fam:&quot;k3&quot;,all:&quot;k4&quot;};b.classList.add(&quot;on&quot;,m[b.dataset.set]);deck=b.dataset.set;
+});
+$(&quot;#rounds&quot;).querySelectorAll(&quot;.chip&quot;).forEach(b=>b.onclick=()=>{
+  $(&quot;#rounds&quot;).querySelectorAll(&quot;.chip&quot;).forEach(x=>x.classList.remove(&quot;on&quot;));b.classList.add(&quot;on&quot;);totalRounds=+b.dataset.r;
+});
+buildTeamInputs();
+
+/* legend */
+const LEG_FULL={
+  act:&quot;The team picks one actor. They read the hidden phrase and act it out with gestures and facial expressions only — no words. The rest of the team guesses the English phrase in 45 seconds.&quot;,
+  repeat:&quot;A phrase appears on screen. Tap 🔊 — the team listens carefully and repeats it together with correct pronunciation and intonation. The teacher judges how it sounds.&quot;,
+  explain:&quot;The phrase appears (tap 🔊 to listen). The team explains in English what it means or when you would use it. The teacher decides if the explanation is good.&quot;,
+  useit:&quot;The team invents a short scene where the phrase fits naturally — like a moment from Coco. The teacher judges whether the phrase was used well.&quot;,
+  light:&quot;Lightning round! In 30 seconds the team names as many everyday English phrases as they can. The teacher counts with the plus button — each correct phrase is 1 point.&quot;,
+};
+(function buildLegend(){
+  $(&quot;#legend&quot;).innerHTML=CHAL.map(c=>`
+    <div class=&quot;leg&quot; style=&quot;border-left-color:${c.color}&quot;>
+      <div class=&quot;lico&quot;>${c.ico}</div>
+      <div class=&quot;ltext&quot;>
+        <div class=&quot;ltitle&quot;>${c.lab}<span class=&quot;lpts&quot; style=&quot;background:${c.color}&quot;>${c.meta}</span></div>
+        <div class=&quot;ldesc&quot;>${LEG_FULL[c.key]}</div>
+      </div>
+    </div>`).join(&quot;&quot;);
+})();
+
+$(&quot;#start&quot;).onclick=()=>{
+  const inputs=$(&quot;#teamlist&quot;).querySelectorAll(&quot;input&quot;);teams=[];
+  inputs.forEach((inp,i)=>teams.push({name:inp.value.trim()||DEFNAMES[i],color:COLORS[i],score:0}));
+  curTeam=0;round=1;
+  $(&quot;#setup&quot;).classList.add(&quot;hide&quot;);$(&quot;#game&quot;).classList.remove(&quot;hide&quot;);newTurn();
+};
+$(&quot;#quit&quot;).onclick=()=>{clearInterval(timerId);$(&quot;#game&quot;).classList.add(&quot;hide&quot;);$(&quot;#winscreen&quot;).classList.add(&quot;hide&quot;);$(&quot;#setup&quot;).classList.remove(&quot;hide&quot;);};
+
+/* ===== SCOREBOARD ===== */
+function drawScore(){
+  const sb=$(&quot;#scoreboard&quot;);sb.innerHTML=&quot;&quot;;
+  teams.forEach((t,i)=>{
+    const d=document.createElement(&quot;div&quot;);d.className=&quot;score&quot;+(i===curTeam?&quot; active&quot;:&quot;&quot;);
+    d.style.cssText=i===curTeam?`border-color:${t.color}`:&quot;&quot;;
+    d.innerHTML=`<div class=&quot;turnflag&quot; style=&quot;background:${t.color}&quot;>TURN</div>
+      <div class=&quot;nm&quot;><span class=&quot;badge&quot; style=&quot;background:${t.color}&quot;></span>${t.name}</div>
+      <div class=&quot;pts&quot; style=&quot;color:${t.color}&quot;>${t.score}</div>`;
+    sb.appendChild(d);
+  });
+  $(&quot;#roundinfo&quot;).textContent=`Round ${round} of ${totalRounds}`;
+}
+
+/* ===== TURN ===== */
+function newTurn(){
+  clearInterval(timerId);drawScore();
+  $(&quot;#turnbanner&quot;).innerHTML=`<div class=&quot;who&quot; style=&quot;color:${teams[curTeam].color}&quot;>▶ ${teams[curTeam].name}</div><div class=&quot;sub&quot;>your turn! tap &quot;Random challenge&quot;</div>`;
+  $(&quot;#challengephase&quot;).classList.add(&quot;hide&quot;);$(&quot;#pickphase&quot;).classList.remove(&quot;hide&quot;);
+  const p=$(&quot;#picker&quot;);p.innerHTML=&quot;&quot;;
+  CHAL.forEach(c=>{p.innerHTML+=`<div class=&quot;slot&quot; data-k=&quot;${c.key}&quot;><div class=&quot;ico&quot;>${c.ico}</div><div class=&quot;lab&quot;>${c.lab}</div><div class=&quot;desc&quot;>${c.desc}</div><div class=&quot;meta&quot; style=&quot;color:${c.color}&quot;>${c.meta}</div></div>`;});
+}
+
+/* slot spin */
+$(&quot;#spin&quot;).onclick=()=>{
+  const slots=[...$(&quot;#picker&quot;).querySelectorAll(&quot;.slot&quot;)];$(&quot;#spin&quot;).disabled=true;
+  let i=0,ticks=0,speed=70;const target=Math.floor(Math.random()*CHAL.length);const totalTicks=CHAL.length*3+target;
+  const step=()=>{
+    slots.forEach(s=>s.classList.remove(&quot;hot&quot;));slots[i%slots.length].classList.add(&quot;hot&quot;);i++;ticks++;
+    if(ticks>=totalTicks){slots.forEach(s=>s.classList.remove(&quot;hot&quot;));slots[target].classList.add(&quot;win&quot;);
+      setTimeout(()=>{$(&quot;#spin&quot;).disabled=false;startChallenge(CHAL[target]);},650);return;}
+    if(ticks>totalTicks-5)speed+=55;timerId=setTimeout(step,speed);
+  };step();
+};
+
+/* ===== CHALLENGE ===== */
+function startChallenge(c){
+  clearInterval(timerId);clearTimeout(timerId);
+  $(&quot;#pickphase&quot;).classList.add(&quot;hide&quot;);
+  const cp=$(&quot;#challengephase&quot;);cp.classList.remove(&quot;hide&quot;);
+  const w=rnd(SETS[deck]);
+  const isStar=Math.random()<0.18;const pts=c.pts*(isStar?2:1);
+
+  let inner=`<div class=&quot;challenge pop&quot;>`;
+  if(isStar)inner+=`<div class=&quot;star&quot;>⭐ x2 points!</div>`;
+  inner+=`<span class=&quot;ctype&quot; style=&quot;background:${c.color}&quot;>${c.ico} ${c.lab}</span>`;
+
+  if(c.key===&quot;act&quot;){
+    inner+=`<div class=&quot;cprompt&quot;>One player acts out the phrase with gestures — the team guesses the English phrase!</div>
+      <div id=&quot;secret&quot; class=&quot;hidden-word&quot;>🙈 Phrase hidden<br><small style=&quot;opacity:.7&quot;>tap &quot;Show the actor&quot;</small></div>
+      <div class=&quot;timer hide&quot; id=&quot;tm&quot;>${c.time}</div><div class=&quot;tbar hide&quot; id=&quot;tbarw&quot;><i id=&quot;tbar&quot;></i></div>
+      <div class=&quot;actions&quot;><button class=&quot;btn gold&quot; id=&quot;showact&quot;>👁 Show the actor</button></div>
+      <div class=&quot;actions hide&quot; id=&quot;judge&quot;><button class=&quot;btn teal&quot; id=&quot;ok&quot;>✅ Guessed +${pts}</button><button class=&quot;btn ghost&quot; id=&quot;no&quot;>❌ Missed</button></div>`;
+  }
+  else if(c.key===&quot;repeat&quot;){
+    inner+=`<div class=&quot;cprompt&quot;>Listen to the phrase and repeat it together with good pronunciation</div>
+      <div class=&quot;cemoji&quot;>${w.emoji}</div><div class=&quot;cphrase&quot;>${w.en}</div>
+      <button class=&quot;big-speak&quot; id=&quot;bspk&quot;>🔊</button>
+      <div class=&quot;cprompt&quot; style=&quot;margin-top:6px&quot;>tap 🔊 as many times as you need</div>
+      <div class=&quot;actions&quot; id=&quot;judge&quot;><button class=&quot;btn teal&quot; id=&quot;ok&quot;>✅ Good +${pts}</button><button class=&quot;btn ghost&quot; id=&quot;no&quot;>❌ Try again later</button></div>`;
+  }
+  else if(c.key===&quot;explain&quot;){
+    inner+=`<div class=&quot;cprompt&quot;>What does this phrase mean? When would you say it?</div>
+      <div class=&quot;cemoji&quot;>${w.emoji}</div><div class=&quot;cphrase&quot;>${w.en}</div><button class=&quot;speak&quot; id=&quot;spk&quot;>🔊</button>
+      <div class=&quot;cprompt&quot; style=&quot;margin-top:12px&quot;>explain in English — give an example situation</div>
+      <div class=&quot;actions&quot; id=&quot;judge&quot;><button class=&quot;btn teal&quot; id=&quot;ok&quot;>✅ Good answer +${pts}</button><button class=&quot;btn ghost&quot; id=&quot;no&quot;>❌ Not yet</button></div>`;
+  }
+  else if(c.key===&quot;useit&quot;){
+    inner+=`<div class=&quot;cprompt&quot;>Act a short scene where this phrase fits</div>
+      <div class=&quot;cemoji&quot;>${w.emoji}</div><div class=&quot;cphrase&quot;>${w.en}</div><button class=&quot;speak&quot; id=&quot;spk&quot;>🔊</button>
+      <div class=&quot;cprompt&quot; style=&quot;margin-top:12px&quot;>for example: a concert, or a family dinner</div>
+      <div class=&quot;actions&quot; id=&quot;judge&quot;><button class=&quot;btn teal&quot; id=&quot;ok&quot;>✅ Great scene +${pts}</button><button class=&quot;btn ghost&quot; id=&quot;no&quot;>❌ Didn't work</button></div>`;
+  }
+  else if(c.key===&quot;light&quot;){
+    lightCount=0;
+    inner+=`<div class=&quot;cprompt&quot;>⚡ In 30 seconds, name as many everyday<br>phrases <b>in English</b> as you can! (+1 each)</div>
+      <div class=&quot;timer&quot; id=&quot;tm&quot;>${c.time}</div><div class=&quot;tbar&quot;><i id=&quot;tbar&quot;></i></div>
+      <div class=&quot;lcount&quot;><button id=&quot;lminus&quot;>−</button><div class=&quot;n&quot; id=&quot;ln&quot;>0</div><button id=&quot;lplus&quot;>+</button></div>
+      <div class=&quot;cprompt&quot;>the teacher counts the correct phrases</div>
+      <div class=&quot;actions hide&quot; id=&quot;judge&quot;><button class=&quot;btn teal&quot; id=&quot;ok&quot;>✅ Add the points</button></div>`;
+  }
+  inner+=`</div>`;cp.innerHTML=inner;
+
+  const spk=$(&quot;#spk&quot;);if(spk)spk.onclick=()=>speak(w.en);
+
+  if(c.key===&quot;act&quot;){
+    $(&quot;#showact&quot;).onclick=()=>{
+      $(&quot;#secret&quot;).classList.add(&quot;reveal-secret&quot;);$(&quot;#secret&quot;).innerHTML=w.en;speak(w.en);
+      $(&quot;#showact&quot;).classList.add(&quot;hide&quot;);$(&quot;#tm&quot;).classList.remove(&quot;hide&quot;);$(&quot;#tbarw&quot;).classList.remove(&quot;hide&quot;);
+      $(&quot;#judge&quot;).classList.remove(&quot;hide&quot;);runTimer(c.time);
+    };
+    $(&quot;#ok&quot;).onclick=()=>award(pts);$(&quot;#no&quot;).onclick=()=>award(0);
+  }
+  else if(c.key===&quot;repeat&quot;){
+    $(&quot;#bspk&quot;).onclick=()=>speak(w.en);speak(w.en);
+    $(&quot;#ok&quot;).onclick=()=>award(pts);$(&quot;#no&quot;).onclick=()=>award(0);
+  }
+  else if(c.key===&quot;explain&quot;||c.key===&quot;useit&quot;){
+    speak(w.en);$(&quot;#ok&quot;).onclick=()=>award(pts);$(&quot;#no&quot;).onclick=()=>award(0);
+  }
+  else if(c.key===&quot;light&quot;){
+    $(&quot;#lplus&quot;).onclick=()=>{lightCount++;$(&quot;#ln&quot;).textContent=lightCount;};
+    $(&quot;#lminus&quot;).onclick=()=>{if(lightCount>0){lightCount--;$(&quot;#ln&quot;).textContent=lightCount;}};
+    $(&quot;#ok&quot;).onclick=()=>award(lightCount);
+    runTimer(c.time,()=>{$(&quot;#judge&quot;).classList.remove(&quot;hide&quot;);});
+  }
+}
+
+function runTimer(sec,onEnd){
+  clearInterval(timerId);let t=sec;const tm=$(&quot;#tm&quot;),bar=$(&quot;#tbar&quot;);if(bar)bar.style.width=&quot;100%&quot;;
+  timerId=setInterval(()=>{t--;if(tm)tm.textContent=t;if(bar)bar.style.width=(t/sec*100)+&quot;%&quot;;
+    if(tm&amp;&amp;t<=5)tm.classList.add(&quot;low&quot;);if(t<=0){clearInterval(timerId);if(tm)tm.textContent=&quot;⏰&quot;;if(onEnd)onEnd();}},1000);
+}
+
+function award(pts){
+  clearInterval(timerId);teams[curTeam].score+=pts;drawScore();
+  curTeam++;if(curTeam>=teams.length){curTeam=0;round++;}
+  if(round>totalRounds){endGame();return;}newTurn();
+}
+
+/* ===== WINNER ===== */
+function endGame(){
+  clearInterval(timerId);$(&quot;#game&quot;).classList.add(&quot;hide&quot;);
+  const ws=$(&quot;#winscreen&quot;);ws.classList.remove(&quot;hide&quot;);
+  const sorted=[...teams].sort((a,b)=>b.score-a.score);const top=sorted[0].score;
+  const champs=sorted.filter(t=>t.score===top);
+  const champColor=champs.length>1?&quot;var(--navy)&quot;:sorted[0].color;
+  ws.innerHTML=`<div class=&quot;winner&quot;><div class=&quot;cup&quot;>🏆</div><h2>Winner!</h2>
+    <div class=&quot;champ&quot; style=&quot;color:${champColor}&quot;>${champs.length>1?&quot;🤝 &quot;+champs.map(c=>c.name).join(&quot; + &quot;):&quot;🎉 &quot;+sorted[0].name}</div>
+    <div class=&quot;final&quot;>${sorted.map((t,i)=>`<div class=&quot;fr&quot;><span>${[&quot;🥇&quot;,&quot;🥈&quot;,&quot;🥉&quot;,&quot;4️⃣&quot;][i]} ${t.name}</span><b style=&quot;color:${t.color}&quot;>${t.score}</b></div>`).join(&quot;&quot;)}</div>
+    <div class=&quot;actions&quot; style=&quot;justify-content:center&quot;><button class=&quot;btn go&quot; onclick=&quot;location.reload()&quot;>🔁 Play again</button></div></div>`;
+  window.scrollTo({top:0,behavior:&quot;smooth&quot;});
+}
+</script>
+</body>
+</html>
+"></iframe>
+</div>
+
+<script>
+  var home=document.getElementById("home"),shell=document.getElementById("shell");
+  var fCards=document.getElementById("frameCards"),fGame=document.getElementById("frameGame");
+  var appname=document.getElementById("appname");
+  function open(app){
+    home.classList.add("hide");shell.classList.remove("hide");
+    if(app==="cards"){fCards.classList.remove("hide");fGame.classList.add("hide");appname.innerHTML="📚 Flashcards &amp; Trainer";appname.style.color="var(--teal)";}
+    else{fGame.classList.remove("hide");fCards.classList.add("hide");appname.innerHTML="🎸 Team Game";appname.style.color="var(--red)";}
+    window.scrollTo(0,0);
+  }
+  function goHome(){
+    shell.classList.add("hide");home.classList.remove("hide");
+    try{if(fCards.contentWindow)fCards.contentWindow.speechSynthesis.cancel();}catch(e){}
+    try{if(fGame.contentWindow)fGame.contentWindow.speechSynthesis.cancel();}catch(e){}
+  }
+  document.querySelectorAll(".launch").forEach(function(el){el.addEventListener("click",function(){open(el.getAttribute("data-app"));});});
+  document.getElementById("back").addEventListener("click",goHome);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!shell.classList.contains("hide"))goHome();});
+</script>
+</body>
+</html>
